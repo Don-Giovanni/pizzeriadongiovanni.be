@@ -75,7 +75,7 @@ __SPRITE__
 <div class="flag"><i></i><i></i><i></i></div>
 <div class="wrap">
 <div class="fixed"><div class="top noprint"><a class="b" id="back" href="index.html"></a><div class="btns" id="langs"></div><button class="b" id="pr" type="button" hidden></button></div>
-<header><img src="logo-light.webp" onerror="this.onerror=null;this.src=this.src.replace(/\.webp$/,'.png')" alt="Pizzeria Don Giovanni"><div><h1 id="h1"></h1><p>Pizzeria Don Giovanni · Grand'Rue 1 · 6530 Thuin · Tél. 0455 11 16 77</p></div></header>
+<header><img src="logo-light.webp" onerror="this.onerror=null;this.src=this.src.replace(/\\.webp$/,'.png')" alt="Pizzeria Don Giovanni"><div><h1 id="h1"></h1><p>Pizzeria Don Giovanni · Grand'Rue 1 · 6530 Thuin · Tél. 0455 11 16 77</p></div></header>
 <div id="fx"></div></div>
 <div class="tw" id="tw"></div>
 <p id="dgc-f" class="dgc-f"><a href="confidentialite.html">Confidentialité</a></p>
@@ -95,7 +95,7 @@ function draw(){const g=DATA.d.langs[L],u=DATA.ui[L];document.documentElement.la
  document.getElementById("fx").innerHTML=`${DATA.d.draft?`<p class="draft">${esc(g.T.draft)}</p>`:""}
  <p class="intro" style="margin:6px 0 0">${esc(g.T.intro)}</p>
  <p class="intro" style="margin:4px 0 0;font-size:12px">${esc(g.T.tr)}</p>
- <p class="intro" style="margin:4px 0 0;font-size:12px">${esc(g.T.resp).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p>`;
+ <p class="intro" style="margin:4px 0 0;font-size:12px">${esc(g.T.resp).replace(/\\*\\*(.+?)\\*\\*/g,"<b>$1</b>")}</p>`;
  document.getElementById("tw").innerHTML=`<div class="lgs"><ol class="legend">${g.alg.map((a,i)=>`<li><b>${i+1}</b><svg class="ai" aria-hidden="true" focusable="false"><use href="#ai${i+1}"/></svg>${esc(a)}</li>`).join("")}</ol></div><table><caption class="sr">${esc(g.T.title)}</caption><thead>${head}</thead><tbody>${body}</tbody></table>
  <p class="foot">${esc(u.x)} · <span class="v">*</span> ${esc(g.T.v.replace(/^\\*\\s*/,""))}<br>${esc(u.upd)} : ${UPD}</p>`;}
 document.addEventListener("click",e=>{const l=e.target.closest("[data-l]");if(l){L=l.dataset.l;try{localStorage.setItem("dg_lang",L)}catch(_){ }draw()}});
